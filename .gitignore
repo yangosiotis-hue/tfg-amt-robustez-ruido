@@ -1,0 +1,45 @@
+# ============================================================
+#  .gitignore — TFG: robustez al ruido en transcripción de piano
+# ============================================================
+
+# --- Entornos virtuales (NUNCA subir: pesados y específicos de la máquina) ---
+venv/
+.venv/
+env/
+
+# --- Cachés de Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# --- Datos, modelos y salidas pesadas ---
+# (su procedencia y licencias se documentan en el Anexo B; no se versionan)
+Ruidos/
+RIR/
+MAESTRO_subset_*/
+modelo_base/checkpoints/
+outputs/
+*.pth
+*.hdf5
+*.h5
+
+# --- Memoria y documentos del TFG ---
+TFG/
+
+# --- Copias de seguridad y ficheros temporales ---
+*_BACKUP/
+*_UNALIGNED_BACKUP/
+*_OLD.*
+*.bak
+~$*
+
+# --- Configuración local con datos personales del clúster (no subir) ---
+# Las tareas reales de Mesos contienen usuario, email e IPs internas.
+# Se versiona en su lugar la plantilla 'eval.json.template'.
+scripts/training/mesos_jsons/*.json
+*.local.json
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db

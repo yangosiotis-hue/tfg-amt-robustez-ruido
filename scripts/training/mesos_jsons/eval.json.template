@@ -1,0 +1,44 @@
+{
+    "_comment": "PLANTILLA de tarea Mesos (GPU) para evaluar un modelo sobre el banco degradado. Sustituye los marcadores <...> por los valores de tu entorno. Las tareas reales (con usuario, email e IPs) no se versionan; ver .gitignore.",
+
+    "cluster": {
+        "master": "<ZK_MASTER>"
+    },
+
+    "resources": {
+        "CPUS": 8,
+        "GPUS": 1,
+        "MEMORY": 32768
+    },
+
+    "attributes": {
+        "GPU_LEVEL": 5
+    },
+
+    "tasks": {
+        "task_basename": "TFG_Eval",
+        "var_parameters": {},
+        "cmdbase": "cd <RUTA_CODIGO> && {baseprogram} > <RUTA_SALIDAS>/console.log 2>&1",
+        "parameters": {
+            "baseprogram": "<RUTA_PYTHON> <RUTA_CODIGO>/scripts/experiments/evaluate_baseline_degraded.py --checkpoint <RUTA_CHECKPOINT> --output-csv <RUTA_SALIDAS>/results.csv --model-label modelo --report-dir <RUTA_SALIDAS>/report"
+        }
+    },
+
+    "framework": {
+        "name": "TFG_PianoAMT_Eval",
+        "max_num_procs_simultaneos": 1,
+        "max_failed_tasks": 0,
+        "max_num_task_per_hosts": 1,
+        "uris": [],
+        "environment_vars": {
+            "PYTHONIOENCODING": "utf-8",
+            "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+            "PYTHONPATH": "<RUTA_CODIGO>/modelo_base/piano_transcription:<RUTA_CODIGO>"
+        },
+        "credentials_file": "<RUTA_CREDENCIALES_MESOS>",
+        "stdout": "<RUTA_SALIDAS>/sched_stdout.log",
+        "stderr": "<RUTA_SALIDAS>/sched_stderr.log",
+        "notification": 1,
+        "email": "<EMAIL>"
+    }
+}

@@ -1,0 +1,42 @@
+# ============================================================
+#  Dependencias del proyecto
+#  TFG — Robustez al ruido en la transcripción automática de piano
+# ============================================================
+#
+# Estas son las librerías de terceros necesarias para ejecutar el código.
+# Las versiones NO están fijadas aquí. Para registrar las versiones EXACTAS
+# de tu entorno (recomendado para reproducibilidad), ejecuta:
+#
+#     pip freeze > requirements.txt
+#
+# ------------------------------------------------------------
+
+# --- Aprendizaje profundo ---
+torch
+torchlibrosa
+
+# --- Procesado de audio y señal ---
+numpy
+scipy
+librosa
+soundfile
+pyroomacoustics
+audiomentations
+nara_wpe
+pyloudnorm
+
+# --- MIDI y métricas de transcripción ---
+pretty_midi
+mir_eval
+scikit-learn
+
+# --- Separación de fuentes ---
+demucs
+
+# --- Datos y utilidades ---
+pandas
+h5py
+matplotlib
+tqdm
+requests
+remotezip
